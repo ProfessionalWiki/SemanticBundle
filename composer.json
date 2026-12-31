@@ -56,6 +56,9 @@
 
 		"mediawiki/page-forms": "^6.2.1"
 	},
+	"scripts": {
+		"phpunit": "cd ../../ && php vendor/bin/phpunit -c phpunit.xml.dist extensions/SemanticBundle/tests/"
+	},
 	"config": {
 		"allow-plugins": {
 			"composer/installers": true
