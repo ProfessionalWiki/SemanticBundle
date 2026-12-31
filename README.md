@@ -1,6 +1,6 @@
 # Semantic Bundle
 
-[![Latest Stable Version](https://poser.pugx.org/mediawiki/semantic-bundle/v/stable)](https://packagist.org/packages/mediawiki/semantic-bundlef)
+[![Latest Stable Version](https://poser.pugx.org/mediawiki/semantic-bundle/v/stable)](https://packagist.org/packages/mediawiki/semantic-bundle)
 [![Download count](https://poser.pugx.org/mediawiki/semantic-bundle/downloads)](https://packagist.org/packages/mediawiki/semantic-bundle)
 [![License](https://poser.pugx.org/mediawiki/semantic-bundle/license)](COPYING)
 
@@ -38,6 +38,12 @@ Only in Semantic Bundle 5.0 and earlier:
 		<th>Supported MediaWiki</th>
 		<th>Bundled SMW</th>
 	</tr>
+	<tr>
+		<td><strong>7.0.0</strong></td>
+		<td>8.1 - 8.3</td>
+		<td>1.39</td>
+		<td>^5.1.0</td>
+	</tr>
     <tr>
 		<td><strong>6.1.0</strong></td>
 		<td>7.4 - 8.2</td>
@@ -67,11 +73,15 @@ Semantic Bundle is installed using [Composer](https://getcomposer.org) with
 
 Change to the base directory of your MediaWiki installation and execute these two commands:
 ```
-COMPOSER=composer.local.json composer require --no-update mediawiki/semantic-bundle:~6.1
+COMPOSER=composer.local.json composer require --no-update mediawiki/semantic-bundle:~7.0 "mediawiki/page-forms:dev-master#778c28f7ad2e11e8cf036fa2d6dad52b7b173559"
 ```
 ```
-composer update mediawiki/semantic-bundle --no-dev -o
-```  
+composer update --no-dev -o
+```
+
+Keep the Page Forms part of the first command. No Page Forms release works with both MediaWiki 1.39 and
+Semantic MediaWiki 5.
+
 ### Step 2/3: modify LocalSettings.php
 
 Add the following two lines to the end of your
@@ -125,6 +135,22 @@ To get the latest set of extensions included by Semantic Bundle, make sure your 
 file contains the latest version of the Semantic Bundle.
 
 ## Version history
+
+### Semantic Bundle 7.0.0 (2026-12-31)
+
+* Raised minimum PHP version from 7.4 to 8.1 and added support for PHP 8.3
+* Raised minimum MediaWiki version from 1.35 to 1.39
+* Upgraded Semantic MediaWiki from ^4.2.0 to ^5.1.0
+* Upgraded Semantic Result Formats from ^4.2.0 to ^5.2.0
+* Upgraded Semantic Extra Special Properties from ^3.0.5 to ^4.0.0
+* Upgraded Semantic Compound Queries from ^2.2.0 to ^3.0.0
+* Upgraded Maps from ^10.2.0 to ^11.0.1
+* Upgraded Modern Timeline from ^1.2.0 to ^2.0.0
+* Upgraded Mermaid from ^3.1.0 to ^6.0.2
+* Upgraded Page Forms from 5.6.3 to the last commit that supports MediaWiki 1.39, which the first command in
+  [step 1](#step-13-composer-update) adds to your "composer.local.json" file
+* Known issue: leave `$smwgShowFactbox` at its default. With the factbox switched on, saving a page can end on an
+  error page, although the page is saved ([Semantic MediaWiki issue #6204](https://github.com/SemanticMediaWiki/SemanticMediaWiki/issues/6204))
 
 ### Semantic Bundle 6.1.0 (2024-07-25)
 
