@@ -41,20 +41,20 @@
 		"source": "https://github.com/ProfessionalWiki/SemanticBundle"
 	},
 	"require": {
-		"php": ">=8.1",
+		"php": ">=8.2",
 		"composer/installers": "^2.2.0|^1.0.1",
 
-		"mediawiki/semantic-media-wiki": "^5.1.0",
+		"mediawiki/semantic-media-wiki": "^7.5.2",
 
-		"mediawiki/semantic-result-formats": "^5.2.0",
-		"mediawiki/maps": "^11.0.1",
-		"professional-wiki/modern-timeline": "^2.0.0",
+		"mediawiki/semantic-result-formats": "^6.0.2",
+		"mediawiki/maps": "^15.1.0",
+		"professional-wiki/modern-timeline": "^4.0.1",
 		"mediawiki/mermaid": "^6.0.2",
 
-		"mediawiki/semantic-extra-special-properties": "^4.0.0",
-		"mediawiki/semantic-compound-queries": "^3.0.0",
+		"mediawiki/semantic-extra-special-properties": "^5.0.2",
+		"mediawiki/semantic-compound-queries": "^4.0.1",
 
-		"mediawiki/page-forms": "dev-master"
+		"mediawiki/page-forms": "^6.2.1"
 	},
 	"config": {
 		"allow-plugins": {

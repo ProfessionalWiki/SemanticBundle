@@ -39,6 +39,12 @@ Only in Semantic Bundle 5.0 and earlier:
 		<th>Bundled SMW</th>
 	</tr>
 	<tr>
+		<td><strong>8.0.0</strong></td>
+		<td>8.2 - 8.4</td>
+		<td>1.43.4 - 1.46</td>
+		<td>^7.5.2</td>
+	</tr>
+	<tr>
 		<td><strong>7.0.0</strong></td>
 		<td>8.1 - 8.3</td>
 		<td>1.39</td>
@@ -69,32 +75,29 @@ Only in Semantic Bundle 5.0 and earlier:
 Semantic Bundle is installed using [Composer](https://getcomposer.org) with
 [MediaWiki's built-in support for Composer](https://www.mediawiki.org/wiki/Composer).
 
+These steps are for MediaWiki 1.43 up to 1.46. For MediaWiki 1.39, follow the
+[steps of Semantic Bundle 7.0.0](https://github.com/ProfessionalWiki/SemanticBundle/tree/7.0.0#installation).
+If you upgrade from an earlier version, first make the changes listed for
+[version 8.0.0](#semantic-bundle-800-2026-12-31).
+
 ### Step 1/3: composer update
 
 Change to the base directory of your MediaWiki installation and execute these two commands:
 ```
-COMPOSER=composer.local.json composer require --no-update mediawiki/semantic-bundle:~7.0 "mediawiki/page-forms:dev-master#778c28f7ad2e11e8cf036fa2d6dad52b7b173559"
+COMPOSER=composer.local.json composer require --no-update mediawiki/semantic-bundle:~8.0
 ```
 ```
 composer update --no-dev -o
 ```
 
-Keep the Page Forms part of the first command. No Page Forms release works with both MediaWiki 1.39 and
-Semantic MediaWiki 5.
-
 ### Step 2/3: modify LocalSettings.php
 
-Add the following two lines to the end of your
+Add the following line to the end of your
 ["LocalSettings.php" file](https://www.mediawiki.org/wiki/Manual:LocalSettings.php):
 
 ```php
 require_once __DIR__ . '/extensions/SemanticBundle/SemanticBundle.php';
-enableSemantics( 'example.org' );
 ```
-
-Update the `enableSemantics` line with your domain name.
-For more information, see the
-[enableSemantics documentation](https://www.semantic-mediawiki.org/wiki/Help:EnableSemantics).
 
 ### Step 3/3: run update.php
 
@@ -135,6 +138,32 @@ To get the latest set of extensions included by Semantic Bundle, make sure your 
 file contains the latest version of the Semantic Bundle.
 
 ## Version history
+
+### Semantic Bundle 8.0.0 (2026-12-31)
+
+* Raised minimum PHP version from 8.1 to 8.2 and added support for PHP 8.4
+* Raised minimum MediaWiki version from 1.39 to 1.43.4 and added support for MediaWiki 1.44 up to 1.46
+* Upgraded Semantic MediaWiki from ^5.1.0 to ^7.5.2
+* Upgraded Semantic Result Formats from ^5.2.0 to ^6.0.2
+* Upgraded Semantic Extra Special Properties from ^4.0.0 to ^5.0.2
+* Upgraded Semantic Compound Queries from ^3.0.0 to ^4.0.1
+* Upgraded Maps from ^11.0.1 to ^15.1.0
+* Upgraded Modern Timeline from ^2.0.0 to ^4.0.1
+* Upgraded Page Forms from the commit used in 7.0.0 to ^6.2.1
+* Fixed the error page when saving with `$smwgShowFactbox` switched on
+
+When you upgrade from an earlier version:
+
+* Remove `mediawiki/page-forms` from your "composer.local.json" file if it is listed there. Otherwise,
+  `composer update` stops with an error.
+* Remove the `enableSemantics` line from your "LocalSettings.php" file, as it no longer has any effect. If other
+  systems use the RDF export of your wiki,
+  [set `$smwgNamespace`](https://github.com/SemanticMediaWiki/SemanticMediaWiki/blob/7.5.2/docs/releasenotes/RELEASE-NOTES-7.0.0.md#upgrading)
+  to keep its addresses.
+* Go through the
+  [actions that Semantic MediaWiki 7 requires](https://github.com/SemanticMediaWiki/SemanticMediaWiki/blob/7.5.2/docs/releasenotes/RELEASE-NOTES-7.0.0.md#action-required-when-upgrading).
+* Maps now loads KML and GeoJSON files only from your own wiki. To allow other sites again, set
+  `$egMapsAllowExternalDataFiles = true;`.
 
 ### Semantic Bundle 7.0.0 (2026-12-31)
 
