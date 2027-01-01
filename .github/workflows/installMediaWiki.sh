@@ -20,11 +20,6 @@ composer install --no-progress --no-interaction --prefer-dist
 
 php maintenance/install.php --dbtype sqlite --dbname mw --dbpath "$(pwd)" --pass AdminPassword WikiName AdminUser
 
-if [ ! -f phpunit.xml.dist ]; then
-	php tests/phpunit/generatePHPUnitConfig.php
-	cp phpunit.xml phpunit.xml.dist
-fi
-
 cat <<EOT >> LocalSettings.php
 error_reporting( E_ALL );
 ini_set( 'display_errors', '1' );
@@ -34,12 +29,17 @@ EOT
 
 cat <<EOT >> composer.local.json
 {
-	"extra": {
-		"merge-plugin": {
-			"include": [
-				"extensions/$EXTENSION_NAME/composer.json"
-			]
+	"repositories": [
+		{
+			"type": "path",
+			"url": "../EarlyCopy",
+			"options": {
+				"symlink": false
+			}
 		}
+	],
+	"require": {
+		"mediawiki/semantic-bundle": "@dev"
 	}
 }
 EOT

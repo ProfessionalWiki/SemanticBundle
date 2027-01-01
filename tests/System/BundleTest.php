@@ -45,14 +45,11 @@ class BundleTest extends TestCase {
 	}
 
 	public static function provideWikitext(): iterable {
-		yield 'Semantic Result Formats' => [ '{{#smwdoc: tree }}', 'smwtable' ];
-		yield 'Modern Timeline' => [ '{{#smwdoc: moderntimeline }}', 'smwtable' ];
-		yield 'Maps as a result format' => [ '{{#smwdoc: leaflet }}', 'smwtable' ];
 		yield 'Maps' => [ '{{#display_map: 52.52, 13.4 }}', 'maps-map' ];
 		yield 'Mermaid' => [ '{{#mermaid: graph TD; A-->B }}', 'ext-mermaid' ];
 		yield 'Semantic Compound Queries' => [
 			'{{#compound_query: [[Has capital::Nowhere]] |default=No such capital }}',
-			'No such capital'
+			'<p>No such capital'
 		];
 		yield 'Page Forms' => [ '{{#forminput: form=City }}', 'pfFormInput' ];
 	}
@@ -62,7 +59,7 @@ class BundleTest extends TestCase {
 			$wikitext,
 			Title::newFromText( 'Semantic Bundle test' ),
 			ParserOptions::newFromAnon()
-		)->getRawText();
+		)->getContentHolderText();
 	}
 
 }

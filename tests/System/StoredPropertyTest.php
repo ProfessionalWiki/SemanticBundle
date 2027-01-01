@@ -25,17 +25,27 @@ class StoredPropertyTest extends MediaWikiIntegrationTestCase {
 		ServicesFactory::getInstance()->getConnectionManager()->releaseConnections();
 	}
 
-	public function testStoredPropertyIsFoundByQuery(): void {
+	/**
+	 * @dataProvider provideResultFormats
+	 */
+	public function testSavedPageIsShownInResultFormat( string $format, string $expectedHtml ): void {
 		$this->editPage( 'Semantic Bundle test country', '[[Has capital::Semantic Bundle test city]]' );
 		$this->runJobs();
 
 		$html = $this->getServiceContainer()->getParser()->parse(
-			'{{#ask: [[Has capital::Semantic Bundle test city]] |default=nothing }}',
+			"{{#ask: [[Has capital::Semantic Bundle test city]] |?Modification date |format=$format |default=nothing }}",
 			Title::newFromText( 'Semantic Bundle test' ),
 			ParserOptions::newFromAnon()
-		)->getRawText();
+		)->getContentHolderText();
 
-		$this->assertStringContainsString( 'Semantic Bundle test country', $html );
+		$this->assertStringContainsString( $expectedHtml, $html );
+	}
+
+	public static function provideResultFormats(): iterable {
+		yield 'Semantic MediaWiki' => [ 'table', 'Semantic Bundle test country' ];
+		yield 'Semantic Result Formats' => [ 'tree |parent=Has capital', '<li><a' ];
+		yield 'Modern Timeline' => [ 'moderntimeline', 'modern&#95;timeline' ];
+		yield 'Maps' => [ 'leaflet |staticlocations=52.52, 13.4', 'maps-map' ];
 	}
 
 }
