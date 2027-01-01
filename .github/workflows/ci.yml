@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: "PHPUnit: MW ${{ matrix.mw }}, PHP ${{ matrix.php }}"
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - mw: 'REL1_43'
+            php: '8.2'
+          - mw: 'REL1_44'
+            php: '8.3'
+          - mw: 'REL1_45'
+            php: '8.3'
+          - mw: 'REL1_46'
+            php: '8.4'
+
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: mediawiki
+
+    steps:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, intl
+          tools: composer
+
+      - name: Cache Composer cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.composer/cache
+          key: composer-php${{ matrix.php }}
+
+      - uses: actions/checkout@v6
+        with:
+          path: EarlyCopy
+
+      - name: Validate composer.json
+        working-directory: EarlyCopy
+        run: composer validate --no-interaction
+
+      - name: Install MediaWiki
+        working-directory: ~
+        run: bash EarlyCopy/.github/workflows/installMediaWiki.sh ${{ matrix.mw }} SemanticBundle
+
+      - uses: actions/checkout@v6
+        with:
+          path: mediawiki/extensions/SemanticBundle
+
+      - run: composer update
+
+      - name: Run update.php
+        run: php maintenance/update.php --quick
+
+      - name: Show the installed versions
+        run: composer show --direct
+
+      - name: Run PHPUnit
+        working-directory: mediawiki/extensions/SemanticBundle
+        run: composer phpunit
