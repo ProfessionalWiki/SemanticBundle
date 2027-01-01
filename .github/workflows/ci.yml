@@ -38,12 +38,6 @@ jobs:
           extensions: mbstring, intl
           tools: composer
 
-      - name: Cache Composer cache
-        uses: actions/cache@v5
-        with:
-          path: ~/.composer/cache
-          key: composer-php${{ matrix.php }}
-
       - uses: actions/checkout@v6
         with:
           path: EarlyCopy
@@ -56,18 +50,10 @@ jobs:
         working-directory: ~
         run: bash EarlyCopy/.github/workflows/installMediaWiki.sh ${{ matrix.mw }} SemanticBundle
 
-      - uses: actions/checkout@v6
-        with:
-          path: mediawiki/extensions/SemanticBundle
-
       - run: composer update
 
       - name: Run update.php
         run: php maintenance/update.php --quick
 
-      - name: Show the installed versions
-        run: composer show --direct
-
       - name: Run PHPUnit
-        working-directory: mediawiki/extensions/SemanticBundle
-        run: composer phpunit
+        run: composer phpunit -- extensions/SemanticBundle/tests/
